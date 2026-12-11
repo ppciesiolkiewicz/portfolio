@@ -24,6 +24,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+  // Opened locally: show cards marked data-dev-only, tagged (DEV).
+  if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) document.documentElement.classList.add('dev');
+</script>
 <style>
 /* Layout: big name, then a grid of cards per kind of work. Each card leads with a screenshot of the site. */
 :root {
@@ -147,6 +151,16 @@ a.shot:hover img { transform: scale(1.03); }
 .go a.site { color: var(--accent); border-color: currentColor; }
 .go a.site:hover { color: var(--ink); }
 
+/* ---------- Dev-only items ---------- */
+html:not(.dev) [data-dev-only] { display: none !important; }
+html.dev [data-dev-only] > h2::after,
+html.dev .card[data-dev-only] h3::after {
+  content: "(DEV)"; margin-left: 0.5rem; vertical-align: 0.2em;
+  font: 600 0.6875rem/1 var(--mono); letter-spacing: 0.06em;
+  padding: 0.2rem 0.45rem; border-radius: 4px;
+  color: var(--paper); background: var(--muted);
+}
+
 footer.wrap { padding-block: 2rem 3rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: var(--step--1); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
 footer a { color: var(--ink); }
 </style>
@@ -240,13 +254,12 @@ footer a { color: var(--ink); }
     <p class="section-note">Companies I’ve built software for, newest first.</p>
     <ol class="cards">
       <li class="card">
-        <a class="shot" href="https://onchain.money" tabindex="-1" aria-hidden="true"><img src="assets/shots/onchain.jpg" alt="" width="960" height="600" loading="lazy"></a>
+        <div class="shot"><img src="assets/shots/onchain.jpg" alt="The Onchain app: a portfolio page listing a digital asset, its price and balance." width="960" height="600" loading="lazy"><span class="badge">Website not available</span></div>
         <div class="card-body">
           <div class="meta">2023 – now · Remote</div>
           <h3>Onchain Labs</h3>
           <p>A payment rail for buying crypto with a card. The card payment runs through smart contracts, and the asset goes straight to the wallet you choose.</p>
           <div class="stack">Full-stack developer · NestJS · React · Solidity · GCP</div>
-          <div class="go"><a class="site" href="https://onchain.money">onchain.money ↗</a></div>
         </div>
       </li>
       <li class="card">
@@ -309,12 +322,13 @@ footer a { color: var(--ink); }
         </div>
       </li>
       <li class="card">
-        <div class="shot none"><span>No website</span></div>
+        <a class="shot" href="https://www.nokia.com" tabindex="-1" aria-hidden="true"><img src="assets/shots/nokia.jpg" alt="" width="960" height="600" loading="lazy"></a>
         <div class="card-body">
           <div class="meta">2013 – 2016 · Wrocław, Poland</div>
           <h3>Nokia Networks</h3>
           <p>Telecom network equipment. I built a browser tool that lines up gigabytes of logs from different sources so teams could find problems faster, and a tracker for problems reported across the company. I also helped specify and build features for 4.5G.</p>
           <div class="stack">Software engineer · C++ · Python · protobuf · MySQL</div>
+          <div class="go"><a class="site" href="https://www.nokia.com">nokia.com ↗</a></div>
         </div>
       </li>
     </ol>
@@ -329,7 +343,7 @@ footer a { color: var(--ink); }
         <div class="card-body">
           <div class="meta">2026</div>
           <h3>Paradise Circus</h3>
-          <p>Pages for a fire show in Pai, Thailand: a song with chords over the words that scrolls itself while you play, the finale’s stage blocking timed to the music, and a party game the audience plays on their phones.</p>
+          <p>I use small web tools to help organise a fire circus show. The whole cast works from the same pages: the running order, the finale’s stage moves timed to the music, and the show’s song with chords that scroll while the band plays. With one shared plan, rehearsals need less explaining. The audience gets a party game on their phones.</p>
           <div class="stack">HTML · Next.js</div>
           <div class="go"><a class="site" href="https://circus-mu.vercel.app">Open site ↗</a><a href="https://github.com/ppciesiolkiewicz/circus">Code</a></div>
         </div>
@@ -344,7 +358,7 @@ footer a { color: var(--ink); }
           <div class="go"><a class="site" href="https://yoga-catalogue.vercel.app">Open site ↗</a><a href="https://github.com/ppciesiolkiewicz/yoga-catalogue">Code</a></div>
         </div>
       </li>
-      <li class="card" id="pio-yoga" data-year="2026">
+      <li class="card" id="pio-yoga" data-year="2026" data-dev-only>
         <div class="shot none"><span>Website not available</span></div>
         <div class="card-body">
           <div class="meta">2026</div>
@@ -355,7 +369,7 @@ footer a { color: var(--ink); }
         </div>
       </li>
       <li class="card" id="yoga-cms" data-year="2026">
-        <div class="shot none"><span>Website not available</span></div>
+        <div class="shot"><img src="assets/shots/site-analyser.jpg" alt="A site report: the pages found on a restaurant’s website, sorted by type, and the technology it runs on." width="960" height="600" loading="lazy"><span class="badge">Website not available</span></div>
         <div class="card-body">
           <div class="meta">2026</div>
           <h3>Site analyser</h3>
@@ -403,7 +417,7 @@ footer a { color: var(--ink); }
     </ol>
   </section>
 
-  <section aria-labelledby="small">
+  <section aria-labelledby="small" data-dev-only>
     <h2 id="small">Experiments and code challenges</h2>
     <ol class="cards">
       <li class="card" id="nextjs-csp-test" data-year="2025" data-live>

@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Piotr Ciesiolkiewicz</title>
+<meta name="description" content="Web apps by Piotr Ciesiolkiewicz: music and voice practice tools, sites for yoga and small businesses, AI agents, older code from university, and the companies he has built software for.">
+<meta property="og:title" content="Piotr Ciesiolkiewicz">
+<meta property="og:description" content="Music and voice practice tools, sites, AI agents and older code, plus work for Officeworks, Highsnobiety, Lysn and more.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f1f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b4acb'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='16' cy='8' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one left-aligned column. Big name, a strip of years with a dot per project, then a list per kind of work. */
+:root {
+  --paper: #f1f2ee;
+  --ink: #16181d;
+  --muted: #5b606c;
+  --rule: #d5d8d0;
+  --accent: #2b4acb;
+  --accent-ink: #ffffff;
+  --dot: #9aa0ab;
+  --hover: #e6e8e1;
+
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.75rem;
+  --step-5: clamp(2.75rem, 9vw, 6.5rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121418; --ink: #e8e9e4; --muted: #9a9fab; --rule: #2a2e36;
+    --accent: #8ea2ff; --accent-ink: #10131c; --dot: #5d6370; --hover: #1b1e24;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121418; --ink: #e8e9e4; --muted: #9a9fab; --rule: #2a2e36;
+  --accent: #8ea2ff; --accent-ink: #10131c; --dot: #5d6370; --hover: #1b1e24;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--step-0)/1.55 var(--body);
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+.wrap {
+  max-width: 66rem;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- Header ---------- */
+header.wrap { padding-block: clamp(3rem, 9vw, 6.5rem) 2.5rem; display: grid; gap: 1.75rem; }
+.name {
+  margin: 0;
+  font: 800 var(--step-5)/0.92 var(--display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.name span { display: block; color: var(--accent); }
+.intro { margin: 0; max-width: 38rem; font-size: var(--step-1); line-height: 1.5; color: var(--ink); text-wrap: pretty; }
+.intro em { font-style: normal; color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.6rem 1rem; border-radius: 999px;
+  font: 600 var(--step--1)/1 var(--body); letter-spacing: 0.01em;
+  text-decoration: none;
+  background: var(--accent); color: var(--accent-ink);
+}
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--rule); }
+.btn.ghost:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn svg { width: 1rem; height: 1rem; flex: none; }
+
+/* ---------- Year strip ---------- */
+.strip { padding-block: 0.5rem 3rem; }
+.strip-label {
+  margin: 0 0 0.75rem;
+  font: 500 var(--step--1)/1.4 var(--mono); color: var(--muted);
+}
+.years {
+  display: grid; grid-template-columns: repeat(var(--cols, 13), minmax(0, 1fr));
+  align-items: end;
+}
+.year { display: flex; flex-direction: column; align-items: stretch; min-width: 0; }
+.year b {
+  display: block; text-align: center; padding-top: 0.45rem;
+  font: 500 0.6875rem/1 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.year.empty b { opacity: 0.45; }
+.dots {
+  display: flex; flex-direction: column-reverse; align-items: center; gap: 4px;
+  padding-bottom: 6px; border-bottom: 1.5px solid var(--ink);
+}
+.dots a {
+  display: block; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--dot); text-decoration: none;
+  transition: transform 120ms ease, background 120ms ease;
+}
+.dots a.live { background: var(--accent); }
+.dots a:hover { transform: scale(1.5); background: var(--ink); }
+.key { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1rem; font: 400 var(--step--1)/1.4 var(--mono); color: var(--muted); }
+.key span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.key i { width: 9px; height: 9px; border-radius: 50%; background: var(--dot); display: inline-block; }
+.key i.live { background: var(--accent); }
+@media (max-width: 34rem) {
+  .year b { font-size: 0.5625rem; letter-spacing: -0.02em; }
+  .dots a { width: 8px; height: 8px; }
+}
+
+/* ---------- Project lists ---------- */
+main.wrap { display: grid; gap: 3.5rem; padding-block: 0 4rem; }
+section h2 {
+  margin: 0 0 0.25rem;
+  font: 600 var(--step-2)/1.15 var(--display); letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.section-note { margin: 0 0 1rem; color: var(--muted); max-width: 40rem; }
+.count { font: 500 var(--step--1)/1 var(--mono); color: var(--muted); margin-left: 0.5rem; vertical-align: 0.35em; letter-spacing: 0; }
+
+ol.projects { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
+.project {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  gap: 0.25rem 1.25rem;
+  padding: 1.1rem 0.75rem;
+  margin-inline: -0.75rem;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 6px;
+  scroll-margin-top: 1rem;
+}
+.project:target { background: var(--hover); }
+.project .yr { font: 500 var(--step--1)/1.9 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.project .body { min-width: 0; }
+.project h3 { margin: 0; font: 600 var(--step-1)/1.3 var(--display); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.project p { margin: 0.25rem 0 0; color: var(--ink); max-width: 42rem; text-wrap: pretty; }
+.project .stack { margin-top: 0.5rem; font: 400 var(--step--1)/1.4 var(--mono); color: var(--muted); }
+.project .go { display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem; padding-top: 0.2rem; }
+.project .go a {
+  font: 500 var(--step--1)/1.2 var(--mono); white-space: nowrap;
+  text-decoration: none; color: var(--muted);
+  border-bottom: 1px solid var(--rule);
+}
+.project .go a:hover { color: var(--ink); border-color: var(--ink); }
+.project .go a.site { color: var(--accent); border-color: currentColor; font-weight: 500; }
+.project .go a.site:hover { color: var(--ink); }
+.job .yr { white-space: nowrap; }
+.role { font: 500 var(--step--1)/1.4 var(--body); color: var(--muted); margin-top: 0.1rem; }
+.shot { margin: 1rem 0 0; max-width: 36rem; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 0 0 1px var(--rule); }
+.shot figcaption { margin-top: 0.5rem; font: 400 var(--step--1)/1.4 var(--mono); color: var(--muted); }
+.work .project { grid-template-columns: 4.5rem minmax(0, 1fr) auto; }
+@media (max-width: 40rem) {
+  .project, .work .project { grid-template-columns: 2.75rem minmax(0, 1fr); }
+  .job .yr { white-space: normal; font-size: 0.6875rem; line-height: 1.5; }
+  .project .go { grid-column: 2; flex-direction: row; flex-wrap: wrap; gap: 1rem; align-items: center; padding-top: 0.35rem; }
+}
+
+footer.wrap { padding-block: 2rem 3rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: var(--step--1); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+footer a { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <h1 class="name">Piotr <span>Ciesiolkiewicz</span></h1>
+  <p class="intro">I build web apps. Lately that means tools for music practice: a daily guitar and voice plan, guided singing, and a looper that runs in the browser. <em>Here is everything on my GitHub, and the companies I’ve worked for.</em></p>
+  <div class="links">
+    <a class="btn" href="https://attunr.app">
+      Try attunr
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a class="btn ghost" href="https://github.com/ppciesiolkiewicz">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      GitHub
+    </a>
+    <a class="btn ghost" href="#work">Work history</a>
+  </div>
+</header>
+
+<div class="wrap strip" id="strip" hidden>
+  <p class="strip-label">When each GitHub project started</p>
+  <div class="years" id="years"></div>
+  <div class="key"><span><i class="live"></i>Has a live site</span><span><i></i>Code only</span></div>
+</div>
+
+<main class="wrap">
+
+  <section aria-labelledby="music">
+    <h2 id="music">Music and voice</h2>
+    <p class="section-note">Practice tools for guitar and singing. attunr is where they ended up.</p>
+    <ol class="projects">
+      <li class="project" id="attunr" data-year="2026" data-live>
+        <span class="yr">2026</span>
+        <div class="body">
+          <h3>attunr</h3>
+          <p>Answer a few questions and attunr puts together today’s practice: short guitar or voice exercises for your level, each one something to play, sing or hear on the screen.</p>
+          <div class="stack">Next.js · TypeScript · Postgres</div>
+        </div>
+        <div class="go"><a class="site" href="https://attunr.app">attunr.app ↗</a><a href="https://github.com/ppciesiolkiewicz/musickit">Code</a></div>
+      </li>
+      <li class="project" id="attunr-singing" data-year="2026" data-live>
+        <span class="yr">2026</span>
+        <div class="body">
+          <h3>attunr singing</h3>
+          <p>Guided vocal exercises to calm your nervous system, one tone at a time. Humming, breathwork and body awareness. No install and no account: open the page and begin.</p>
+          <div class="stack">Next.js · TypeScript · Supabase</div>
+        </div>
+        <div class="go"><a class="site" href="https://singing.attunr.app">singing.attunr.app ↗</a><a href="https://github.com/ppciesiolkiewicz/attunr">Code</a></div>
+      </li>
+      <li class="project" id="attunr-looper" data-year="2026" data-live>
+        <span class="yr">2026</span>
+        <div class="body">
+          <h3>attunr looper</h3>
+          <p>A multitrack looper in the browser. Plug in a guitar or a mic, record a loop, stack more on top, and play along with drums, a bass line or a drone. It runs Neural Amp Modeler amps, and nothing leaves your computer.</p>
+          <div class="stack">TypeScript · Web Audio · MIDI</div>
+        </div>
+        <div class="go"><a class="site" href="https://attunr-looper.vercel.app">Open looper ↗</a><a href="https://github.com/ppciesiolkiewicz/attunr-looper">Code</a></div>
+      </li>
+      <li class="project" id="sing" data-year="2023">
+        <span class="yr">2023</span>
+        <div class="body">
+          <h3>sing</h3>
+          <p>An earlier singing trainer: a voice tuner and pitch exercises you set up from intervals, chords and a note range.</p>
+          <div class="stack">Next.js · TypeScript · Prisma</div>
+        </div>
+        <div class="go"><a href="https://github.com/ppciesiolkiewicz/sing">Code</a></div>
+      </li>
+      <li class="project" id="smoothjam" data-year="2020">
+        <span class="yr">2020</span>
+        <div class="body">
+          <h3>smoothjam</h3>
+          <p>A guitar practice app with a metronome and chord progressions to play over.</p>
+          <div class="stack">Next.js · TypeScript</div>
+        </div>
+        <div class="go"><a href="https://github.com/ppciesiolkiewicz/smoothjam">Code</a></div>
+      </li>
+      <li class="project" id="smoothjam-cra" data-year="2020">
+        <span class="yr">2020</span>
+        <div class="body">
+          <h3>smoothjam (first version)</h3>
+          <p>The first smoothjam, built with Create React App: a metronome and chord progressions.</p>
+          <div class="stack">React · JavaScript</div>
+        </div>
+        <div class="go"><a href="https://github.com/ppciesiolkiewicz/smoothjam-cra">Code</a></div>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="sites">
+    <h2 id="sites">Shows, studios and small businesses</h2>
+    <p class="section-note">Sites for a circus, yoga teachers and small businesses, and the tools behind them.</p>
+    <ol class="projects">
+      <li class="project" id="circus" data-year="2026" data-live>
+        <span class="yr">2026</span>
+        <div class="body">
+          <h3>Paradise Circus</h3>
+          <p>Pages for a fire show in Pai, Thailand: a looping song with chords over the words that scrolls itself while you play, the finale’s stage blocking timed to the music, and a party game the audience plays on their phones.</p>
+          <div class="stack">HTML · Next.js</div>
+        </div>
+        <div class="go"><a class="site" href="https://circus-mu.vercel.app">Open site ↗</a><a href="https://github.com/ppciesiolkiewicz/circus">Code</a></div>
+      </li>
+      <li class="project" id="yoga-catalogue" data-year="2026" data-live>
+        <span class="yr">2026</span>
+        <div class="body">
+          <h3>Yoga in Rishikesh</h3>
+          <p>Browse yoga teacher trainings, retreats and drop-in classes in Rishikesh, India.</p>
+          <div class="stack">Next.js · TypeScript</div>
+        </div>
+        <div class="go"><a class="site" href="https://yoga-catalogue.vercel.app">Open site ↗</a><a href="https://github.com/ppciesiolkiewicz/yoga-catalogue">Code</a></div>
+      </li>
+      <li class="project" id="pio-yoga" data-year="2026">
+        <span class="yr">2026</span>
+        <div class="body">
+          <h3>Three sites, one repo</h3>
+          <p>Pio Yoga (yoga and Thai yoga massage), Tangent (process, product and software for startups) and Helpful Machines (AI and IT for small businesses), sharing one design system.</p>
+          <div class="stack">Next.js · TypeScript · pnpm workspaces</div>
+        </div>
+        <div class="go"><a href="https://github.com/ppciesiolkiewicz/pio-yoga">Code</a></div>
+      </li>
+      <li class="project" id="yoga-cms" data-year="2026">
+        <span class="yr">2026</span>
+        <div class="body">
+          <h3>Site analyser</h3>
+          <p>Give it a list of websites and it reads each one: sorts the pages, finds the tech behind them, runs Lighthouse and writes a report you can browse. Yoga studios were the first list.</p>
+          <div class="stack">Next.js · TypeScript · Claude and Groq APIs</div>
+        </div>
+        <div class="go"><a href="https://github.com/ppciesiolkiewicz/yoga-cms">Code</a></div>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="agents">
+    <h2 id="agents">AI agents</h2>
+    <ol class="projects">
+      <li class="project" id="open-agents" data-year="2026">
+        <span class="yr">2026</span>
+        <div class="body">
+          <h3>open agents</h3>
+          <p>Runs AI agents on a schedule. Each one gets a prompt and tools that act onchain (Uniswap v4 on Unichain) and off it, and every trade, position and step is saved. The sample agent trades UNI against USDC on a moving average.</p>
+          <div class="stack">TypeScript · Postgres · Redis</div>
+        </div>
+        <div class="go"><a href="https://github.com/ppciesiolkiewicz/open-agents">Code</a></div>
+      </li>
+      <li class="project" id="open-agents-fe" data-year="2026">
+        <span class="yr">2026</span>
+        <div class="body">
+          <h3>open agents web app</h3>
+          <p>The front end for open agents: a list of agents, a chat with each one that streams its replies, and a log of what it did.</p>
+          <div class="stack">Next.js · TypeScript</div>
+        </div>
+        <div class="go"><a href="https://github.com/ppciesiolkiewicz/open-agents-fe">Code</a></div>
+      </li>
+      <li class="project" id="flexigenai" data-year="2023">
+        <span class="yr">2023</span>
+        <div class="body">
+          <h3>flexigenai</h3>
+          <p>An early sketch of an AI app.</p>
+          <div class="stack">Next.js · TypeScript · Tailwind</div>
+        </div>
+        <div class="go"><a href="https://github.com/ppciesiolkiewicz/flexigenai">Code</a></div>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="small">
+    <h2 id="small">Experiments and code challenges</h2>
+    <ol class="projects">
+      <li class="project" id="nextjs-csp-test" data-year="2025" data-live>
+        <span class="yr">2025</span>
+        <div class="body">
+          <h3>Next.js strict CSP</h3>
+          <p>A Next.js app with a strict Content Security Policy and a new nonce on every request.</p>
+          <div class="stack">Next.js · JavaScript</div>
+        </div>
+        <div class="go"><a class="site" href="https://nextjs-csp-test.vercel.app">Open site ↗</a><a href="https://github.com/ppciesiolkiewicz/nextjs-csp-test">Code</a></div>
+      </li>
+      <li class="project" id="interactive-map" data-year="2023">
+        <span class="yr">2023</span>
+        <div class="body">
+          <h3>Incident map</h3>
+          <p>A map of incidents with a list beside it.</p>
+          <div class="stack">Next.js · JavaScript</div>
+        </div>
+        <div class="go"><a href="https://github.com/ppciesiolkiewicz/interactive-map">Code</a></div>
+      </li>
+      <li class="project" id="toy-robot" data-year="2020">
+        <span class="yr">2020</span>
+        <div class="body">
+          <h3>Toy robot</h3>
+          <p>A robot on a 5 × 5 table that reads PLACE, MOVE, LEFT, RIGHT and REPORT from a file and refuses any move that would drop it off the edge.</p>
+          <div class="stack">TypeScript · Node</div>
+        </div>
+        <div class="go"><a href="https://github.com/ppciesiolkiewicz/toy-robot-code-challenge">Code</a></div>
+      </li>
+      <li class="project" id="contact-info" data-year="2020">
+        <span class="yr">2020</span>
+        <div class="body">
+          <h3>Contact details screen</h3>
+          <p>A screen where people edit their name and their delivery and billing addresses, with its own back end.</p>
+          <div class="stack">React · Node · JavaScript</div>
+        </div>
+        <div class="go"><a href="https://github.com/ppciesiolkiewicz/manage-users-contact-information-challenge">Code</a></div>
+      </li>
+      <li class="project" id="s3-responses" data-year="2020">
+        <span class="yr">2020</span>
+        <div class="body">
+          <h3>S3 responses</h3>
+          <p>Small scripts for AWS S3 calls: head object, list objects, list versions and upload.</p>
+          <div class="stack">JavaScript · AWS SDK</div>
+        </div>
+        <div class="go"><a href="https://github.com/ppciesiolkiewicz/s3-responses">Code</a></div>
+      </li>
+      <li class="project" id="react-hooks" data-year="2019">
+        <span class="yr">2019</span>
+        <div class="body">
+          <h3>React hooks render counts</h3>
+          <p>Shows how common mistakes with hooks change how often a component renders, next to the same thing written as a class.</p>
+          <div class="stack">React · JavaScript</div>
+        </div>
+        <div class="go"><a href="https://github.com/ppciesiolkiewicz/react-hooks-exploration">Code</a></div>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="uni" id="uni-section">
+    <h2 id="uni">University and machine learning</h2>
+    <ol class="projects">
+      <li class="project" id="nn-cross-correlation" data-year="2020">
+        <span class="yr">2020</span>
+        <div class="body">
+          <h3>Feature map cross-correlation</h3>
+          <p>Cross-correlation between feature maps from neural networks.</p>
+          <div class="stack">Python · Jupyter</div>
+        </div>
+        <div class="go"><a href="https://github.com/ppciesiolkiewicz/nn-cross-correlation">Code</a></div>
+      </li>
+      <li class="project" id="ml-exploration" data-year="2020">
+        <span class="yr">2020</span>
+        <div class="body">
+          <h3>ML notebooks</h3>
+          <p>Notebooks trying out Prophet for forecasting and PyTorch.</p>
+          <div class="stack">Python · Jupyter</div>
+        </div>
+        <div class="go"><a href="https://github.com/ppciesiolkiewicz/ml-expoloration">Code</a></div>
+      </li>
+      <li class="project" id="package-tracking" data-year="2015">
+        <span class="yr">2015</span>
+        <div class="body">
+          <h3>Package tracking</h3>
+          <p>A university project: track packages and add new ones from an admin panel, with a web app and an Android app.</p>
+          <div class="stack">Web · Android</div>
+        </div>
+        <div class="go"><a href="https://github.com/ppciesiolkiewicz/package-tracking-system">Code</a></div>
+      </li>
+      <li class="project" id="wsn" data-year="2015">
+        <span class="yr">2015</span>
+        <div class="body">
+          <h3>Sensor network data</h3>
+          <p>Parses readings from a wireless sensor network into a database and shows them in a web app.</p>
+          <div class="stack">Python · SQL</div>
+        </div>
+        <div class="go"><a href="https://github.com/ppciesiolkiewicz/wsn_project">Code</a></div>
+      </li>
+      <li class="project" id="reinforcement-learning" data-year="2015">
+        <span class="yr">2015</span>
+        <div class="body">
+          <h3>Reinforcement learning</h3>
+          <p>A Markov decision process, solved with reinforcement learning.</p>
+          <div class="stack">Python</div>
+        </div>
+        <div class="go"><a href="https://github.com/ppciesiolkiewicz/ReinforcementLearning">Code</a></div>
+      </li>
+      <li class="project" id="jpeg-coder" data-year="2014">
+        <span class="yr">2014</span>
+        <div class="body">
+          <h3>JPEG coder</h3>
+          <p>A university project: an encoder and decoder for JPEG and JPEG 2000.</p>
+          <div class="stack">Java</div>
+        </div>
+        <div class="go"><a href="https://github.com/ppciesiolkiewicz/jpeg-coder">Code</a></div>
+      </li>
+      <li class="project" id="interactive-map-2014" data-year="2014">
+        <span class="yr">2014</span>
+        <div class="body">
+          <h3>Interactive map service</h3>
+          <p>A map service and the interface on top of it, for a course on electronic media in business.</p>
+          <div class="stack">Java · Maven</div>
+        </div>
+        <div class="go"><a href="https://github.com/ppciesiolkiewicz/interactive_map">Code</a></div>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="work" class="work">
+    <h2 id="work">Work</h2>
+    <p class="section-note">Companies I’ve built software for, newest first.</p>
+    <ol class="projects">
+      <li class="project job">
+        <span class="yr">2023–</span>
+        <div class="body">
+          <h3>Onchain Labs</h3>
+          <div class="role">Full-stack developer · Remote, contract</div>
+          <p>A payment rail for buying crypto with a card. The card payment runs through smart contracts, and the asset goes straight to the wallet you choose.</p>
+          <div class="stack">NestJS · React · Solidity · Hardhat · GCP</div>
+        </div>
+        <div class="go"><a class="site" href="https://onchain.money">onchain.money ↗</a></div>
+      </li>
+      <li class="project job">
+        <span class="yr">2021–23</span>
+        <div class="body">
+          <h3>Lysn</h3>
+          <div class="role">Full-stack developer · Australia, remote, contract</div>
+          <p>Online therapy: clients book and attend sessions, and therapists keep their notes in the same place. I moved the client app to micro front ends, rebuilt pricing so it could be configured, and added Medicare gap payments.</p>
+          <div class="stack">React · TypeScript · Redux-Saga · Django · PostgreSQL · AWS</div>
+          <figure class="shot">
+            <img src="assets/lysn.jpg" width="1400" height="795" loading="lazy" alt="The Lysn home page: “You talk, We Lysn.” beside a booked appointment and a mood tracker.">
+            <figcaption>The site is offline now. This is how the home page looked.</figcaption>
+          </figure>
+        </div>
+        <div class="go"></div>
+      </li>
+      <li class="project job">
+        <span class="yr">2021</span>
+        <div class="body">
+          <h3>Institute of Data</h3>
+          <div class="role">Curriculum writer · Australia, remote, contract</div>
+          <p>Wrote the syllabus and teaching materials for an online course on web development with React and Node.</p>
+          <div class="stack">React · Node</div>
+        </div>
+        <div class="go"><a class="site" href="https://www.institutedata.com">institutedata.com ↗</a></div>
+      </li>
+      <li class="project job">
+        <span class="yr">2020–21</span>
+        <div class="body">
+          <h3>uDrew</h3>
+          <div class="role">Full-stack engineer · Australia, remote</div>
+          <p>Software for designing home building projects and getting them approved. I built the configurable forms that collect a project’s details for approval, and a document store on S3 that keeps a record of every upload.</p>
+          <div class="stack">React · TypeScript · Node · PostgreSQL · PostGIS · AWS</div>
+        </div>
+        <div class="go"><a class="site" href="https://www.udrew.com.au">udrew.com.au ↗</a></div>
+      </li>
+      <li class="project job">
+        <span class="yr">2020</span>
+        <div class="body">
+          <h3>Officeworks</h3>
+          <div class="role">Full-stack engineer · Melbourne, remote, contract</div>
+          <p>Australia’s largest office supplies retailer. I built recurring orders, so a business can buy the same products on a schedule, and fixed marketing content that was showing to the wrong customers.</p>
+          <div class="stack">React · Redux · Node · Adobe Target · Contentful · Algolia · AWS</div>
+        </div>
+        <div class="go"><a class="site" href="https://www.officeworks.com.au">officeworks.com.au ↗</a></div>
+      </li>
+      <li class="project job">
+        <span class="yr">2018–20</span>
+        <div class="body">
+          <h3>Highsnobiety</h3>
+          <div class="role">Full-stack engineer · Berlin, remote</div>
+          <p>A fashion magazine with its own shop. I worked on the shop and rebuilt how the React app starts, so customers stopped hitting errors on load.</p>
+          <div class="stack">React · Redux · Node · commercetools · GCP</div>
+        </div>
+        <div class="go"><a class="site" href="https://www.highsnobiety.com/shop">highsnobiety.com ↗</a></div>
+      </li>
+      <li class="project job">
+        <span class="yr">2017–18</span>
+        <div class="body">
+          <h3>DisplaySweet</h3>
+          <div class="role">Software engineer · Melbourne</div>
+          <p>Sales software for apartments sold off the plan: tools for sales agents and for running live sales events. I also built quick prototypes with computer vision, neural networks, chatbots and 3D so the sales team could show clients what was possible.</p>
+          <div class="stack">React · Node · C# · .NET · PostgreSQL · OpenCV · PyTorch</div>
+        </div>
+        <div class="go"><a class="site" href="https://www.displaysweet.com">displaysweet.com ↗</a></div>
+      </li>
+      <li class="project job">
+        <span class="yr">2013–16</span>
+        <div class="body">
+          <h3>Nokia Networks</h3>
+          <div class="role">Software engineer · Wrocław, Poland</div>
+          <p>Telecom network equipment. I built a browser tool that lines up gigabytes of logs from different sources so teams could find problems faster, and a tracker for problems reported across the company. I also helped specify and build features for 4.5G.</p>
+          <div class="stack">C++ · Python · protobuf · MySQL</div>
+        </div>
+        <div class="go"></div>
+      </li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>Piotr Ciesiolkiewicz</span>
+  <a href="https://github.com/ppciesiolkiewicz">github.com/ppciesiolkiewicz</a>
+</footer>
+
+<script>
+// Build the year strip from the list, so the two can't disagree.
+(function () {
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.project[data-year]'));
+  if (!rows.length) return;
+  var years = rows.map(function (r) { return +r.dataset.year; });
+  var min = Math.min.apply(null, years), max = Math.max.apply(null, years);
+  var grid = document.getElementById('years');
+  grid.style.setProperty('--cols', max - min + 1);
+  for (var y = min; y <= max; y++) {
+    var col = document.createElement('div');
+    col.className = 'year';
+    var dots = document.createElement('div');
+    dots.className = 'dots';
+    rows.filter(function (r) { return +r.dataset.year === y; }).forEach(function (r) {
+      var a = document.createElement('a');
+      a.href = '#' + r.id;
+      a.title = r.querySelector('h3').textContent + ' · ' + y;
+      a.setAttribute('aria-label', a.title);
+      if (r.hasAttribute('data-live')) a.className = 'live';
+      dots.appendChild(a);
+    });
+    if (!dots.children.length) col.classList.add('empty');
+    var label = document.createElement('b');
+    label.textContent = "'" + String(y).slice(2);
+    col.appendChild(dots);
+    col.appendChild(label);
+    grid.appendChild(col);
+  }
+  document.getElementById('strip').hidden = false;
+})();
+</script>
+</body>
+</html>

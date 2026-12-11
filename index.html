@@ -19,13 +19,13 @@
 <meta property="og:image" content="https://piotr-ciesiolkiewicz-portfolio.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Piotr Ciesiolkiewicz, with a row of dots for each year of projects.">
+<meta property="og:image:alt" content="Piotr Ciesiolkiewicz, full-stack developer.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: big name, a strip of years with a dot per project, then a grid of cards per kind of work. Each card leads with a screenshot of the site. */
+/* Layout: big name, then a grid of cards per kind of work. Each card leads with a screenshot of the site. */
 :root {
   --paper: #f1f2ee;
   --card: #fafaf7;
@@ -76,7 +76,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 }
 
 /* ---------- Header ---------- */
-header.wrap { padding-block: clamp(3rem, 9vw, 6.5rem) 2.5rem; display: grid; gap: 1.75rem; }
+header.wrap { padding-block: clamp(3rem, 9vw, 6.5rem) 3.5rem; display: grid; gap: 1.75rem; }
 .name { margin: 0; font: 800 var(--step-5)/0.92 var(--display); letter-spacing: -0.035em; text-wrap: balance; }
 .name span { display: block; color: var(--accent); }
 .intro { margin: 0; max-width: 40rem; font-size: var(--step-1); line-height: 1.5; text-wrap: pretty; }
@@ -90,26 +90,6 @@ header.wrap { padding-block: clamp(3rem, 9vw, 6.5rem) 2.5rem; display: grid; gap
 .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--rule); }
 .btn.ghost:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
 .btn svg { width: 1rem; height: 1rem; flex: none; }
-
-/* ---------- Year strip ---------- */
-.strip { padding-block: 0.5rem 3rem; }
-.strip-label { margin: 0 0 0.75rem; font: 500 var(--step--1)/1.4 var(--mono); color: var(--muted); }
-.years { display: grid; grid-template-columns: repeat(var(--cols, 13), minmax(0, 1fr)); align-items: end; }
-.year { display: flex; flex-direction: column; min-width: 0; }
-.year b { display: block; text-align: center; padding-top: 0.45rem; font: 500 0.6875rem/1 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
-.year.empty b { opacity: 0.45; }
-.dots { display: flex; flex-direction: column-reverse; align-items: center; gap: 4px; padding-bottom: 6px; border-bottom: 1.5px solid var(--ink); }
-.dots a { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); transition: transform 120ms ease, background 120ms ease; }
-.dots a.live { background: var(--accent); }
-.dots a:hover { transform: scale(1.5); background: var(--ink); }
-.key { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1rem; font: 400 var(--step--1)/1.4 var(--mono); color: var(--muted); }
-.key span { display: inline-flex; align-items: center; gap: 0.45rem; }
-.key i { width: 9px; height: 9px; border-radius: 50%; background: var(--dot); display: inline-block; }
-.key i.live { background: var(--accent); }
-@media (max-width: 34rem) {
-  .year b { font-size: 0.5625rem; letter-spacing: -0.02em; }
-  .dots a { width: 8px; height: 8px; }
-}
 
 /* ---------- Sections and cards ---------- */
 main.wrap { display: grid; gap: 4rem; padding-block: 0 4rem; }
@@ -177,11 +157,7 @@ footer a { color: var(--ink); }
   <h1 class="name">Piotr <span>Ciesiolkiewicz</span></h1>
   <p class="intro">I’m a full-stack developer. Since 2013 I’ve built software for Nokia, Officeworks, Highsnobiety and others. In my own time I make music practice tools: a daily guitar and voice plan, guided singing, and a looper that runs in the browser.</p>
   <div class="links">
-    <a class="btn" href="https://attunr.app">
-      Try attunr
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-    <a class="btn ghost" href="#work">Work history</a>
+    <a class="btn" href="#work">Work history</a>
     <a class="btn ghost" href="https://github.com/ppciesiolkiewicz">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
       GitHub
@@ -189,11 +165,6 @@ footer a { color: var(--ink); }
   </div>
 </header>
 
-<div class="wrap strip" id="strip" hidden>
-  <p class="strip-label">My projects, by the year I started them</p>
-  <div class="years" id="years"></div>
-  <div class="key"><span><i class="live"></i>Live site</span><span><i></i>Code only</span></div>
-</div>
 
 <main class="wrap">
 
@@ -581,37 +552,5 @@ footer a { color: var(--ink); }
   <a href="https://github.com/ppciesiolkiewicz">github.com/ppciesiolkiewicz</a>
 </footer>
 
-<script>
-// Build the year strip from the cards, so the two can't disagree.
-(function () {
-  var rows = Array.prototype.slice.call(document.querySelectorAll('.card[data-year]'));
-  if (!rows.length) return;
-  var years = rows.map(function (r) { return +r.dataset.year; });
-  var min = Math.min.apply(null, years), max = Math.max.apply(null, years);
-  var grid = document.getElementById('years');
-  grid.style.setProperty('--cols', max - min + 1);
-  for (var y = min; y <= max; y++) {
-    var col = document.createElement('div');
-    col.className = 'year';
-    var dots = document.createElement('div');
-    dots.className = 'dots';
-    rows.filter(function (r) { return +r.dataset.year === y; }).forEach(function (r) {
-      var a = document.createElement('a');
-      a.href = '#' + r.id;
-      a.title = r.querySelector('h3').textContent + ' · ' + y;
-      a.setAttribute('aria-label', a.title);
-      if (r.hasAttribute('data-live')) a.className = 'live';
-      dots.appendChild(a);
-    });
-    if (!dots.children.length) col.classList.add('empty');
-    var label = document.createElement('b');
-    label.textContent = "'" + String(y).slice(2);
-    col.appendChild(dots);
-    col.appendChild(label);
-    grid.appendChild(col);
-  }
-  document.getElementById('strip').hidden = false;
-})();
-</script>
 </body>
 </html>
